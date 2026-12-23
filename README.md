@@ -3,6 +3,22 @@
 A real Chromium on one of your machines, shown beside the Pi Roam conversation and shared by you and the agents. You click and
 type in it as in any browser; the agents read and use the same pages with their tools, and you see what they do.
 
+## Features
+
+| Feature | What you can do |
+| --- | --- |
+| Shared browser | Click, type and scroll in the same live Chromium tabs as Pi. |
+| Local and remote machines | Run Chromium on a supported Linux machine and reach its `localhost` without port forwarding. |
+| Persistent profiles | Keep tabs, cookies and sign-ins across restarts, with a separate profile for each browser. |
+| Visual annotations | Pick an element and send Pi a comment, a marked screenshot of the full viewport and DOM details. |
+| Responsive layouts | Switch between phone, tablet and desktop sizes, rotate the viewport or fit it to the pane. |
+| Pause Pi | Block agent browser commands across all tabs while you keep browsing. The pause survives restarts. |
+| Developer tools | Read console messages, review network requests and inspect element styles and dimensions. |
+| Agent tools | Ask Pi to navigate, read page snapshots, fill forms, take screenshots, run JavaScript or handle dialogs. |
+| Touch controls | Tap and scroll on a phone, with shortcuts for keys such as Tab and Esc. |
+| Access controls | Give people permission to watch or drive the browser, subject to machine permissions. |
+| Resource limits | Run sandboxed Chromium with systemd memory limits per browser and across the account. |
+
 ## Install
 
 In Pi Roam **Plugins → Add plugin**, review and install:
@@ -36,19 +52,6 @@ Make a **Browser** in a session or workspace, select a supported Linux machine, 
 - **Dev tools:** open Console or Network and choose Refresh for the latest entries (up to 300 each). Network
   summaries include URLs and status, not headers or bodies. Under Element, choose **Pick element** to view a
   selector, text sample, bounds and computed styles. A nested iframe is inspected as the frame element.
-
-## What it adds
-
-- **Browser** (kind `bscott.browser.window`): a Chromium on a machine of your Pi, with tabs. It keeps its cookies,
-  sign-ins and open tabs until you delete it.
-- **Its view**: back, forward, reload, an address bar that also searches (DuckDuckGo), tabs, the page itself, a page's
-  dialogs and select menus. The page is as large as the pane of whoever used it last. On a phone, fingers scroll and tap
-  the page, and a row of buttons has what the phone's keyboard lacks.
-- **Tools for the agents** (`bscott__browser__window`): open, read (`snapshot`), click, type, choose, scroll, take a
-  picture, run JavaScript, read the console and failed requests, answer dialogs, wait.
-
-The browser runs on the machine, so it reaches what the machine reaches: a dev server on its `localhost` needs no port
-forward.
 
 ## What the machine needs
 
@@ -100,6 +103,8 @@ hour in which nobody looked and nothing was asked, and starts again at the next 
 - Chromium says that it is automated and headless (it does not pretend otherwise), so some sites refuse it.
 
 ## Develop
+
+The browser kind is `bscott.browser.window`. Its agent tools are available under `bscott__browser__window`.
 
 ```sh
 npm ci --ignore-scripts
