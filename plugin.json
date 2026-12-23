@@ -1,0 +1,9 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "bscott.browser",
+	"version": "0.2.0",
+	"title": "Browser",
+	"description": "A real Chromium on one of your machines, shown beside the Pi Roam conversation and shared by you and the agents.",
+	"icon": "public",
+	"requires": ["pi.harness", "pi.environments", "pi.sessions", "pi.transcript", "pi.files"]
+}

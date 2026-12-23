@@ -1,0 +1,373 @@
+/*
+ * The browser's view: a bar (back, forward, reload, the address, a new tab), the tabs once there are two, the page's
+ * picture filling the rest, and on a touch screen a row of what its keyboard lacks. Elanor's tokens only.
+ */
+
+.view {
+	position: relative;
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-x-small);
+	min-block-size: 0;
+	min-inline-size: 0;
+}
+
+.bar {
+	display: flex;
+	flex: none;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-x-small);
+}
+
+.address {
+	flex: 1;
+	min-inline-size: 0;
+}
+
+.address input {
+	inline-size: 100%;
+}
+
+.tabs {
+	display: flex;
+	flex: none;
+	gap: var(--semantic-dimension-space-gap-x-small);
+	overflow-x: auto;
+	scrollbar-width: thin;
+}
+
+.tab {
+	display: flex;
+	flex: 0 1 14rem;
+	align-items: center;
+	min-inline-size: 7rem;
+	border-radius: var(--semantic-dimension-radius-small);
+}
+
+.tab[data-active] {
+	background: var(--semantic-color-background-fill-ghost-neutral-active);
+}
+
+.tabName {
+	flex: 1;
+	min-inline-size: 0;
+	padding: var(--semantic-dimension-space-padding-x-small);
+	overflow: hidden;
+	border: 0;
+	background: none;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+	text-align: start;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+.tab[data-active] .tabName {
+	color: var(--semantic-color-text-primary);
+}
+
+.screen {
+	container-type: size;
+	position: relative;
+	display: flex;
+	flex: 1;
+	align-items: flex-start;
+	justify-content: center;
+	min-block-size: 0;
+	overflow: clip;
+	border: 1px solid var(--semantic-color-border-secondary);
+	border-radius: var(--semantic-dimension-radius-small);
+	background: var(--semantic-color-background-surface);
+	outline: none;
+}
+
+/* Fingers move the page on the machine, never this one: but for someone who only watches. */
+.screen[data-drives] {
+	touch-action: none;
+	-webkit-user-select: none;
+	user-select: none;
+	-webkit-touch-callout: none;
+}
+
+.screen:focus-within[data-drives] {
+	box-shadow: inset 0 0 0 1px var(--semantic-color-border-primary);
+}
+
+.picture {
+	display: block;
+	max-inline-size: 100%;
+	max-block-size: 100%;
+	object-fit: contain;
+	object-position: top;
+}
+
+/* A pane of the driver's own: the page is as large as it, but for a moment after a change. */
+.screen[data-stale] .picture {
+	opacity: 0.4;
+}
+
+.field {
+	position: absolute;
+	inset-block-end: 0;
+	inset-inline-start: 0;
+	inline-size: 1px;
+	block-size: 1px;
+	padding: 0;
+	border: 0;
+	opacity: 0;
+	resize: none;
+	/* Larger than 16px: an iPhone zooms in on a smaller field. */
+	font-size: 16px;
+	pointer-events: none;
+}
+
+/* An input method's word shows while it is made: the page gets it whole. */
+.field[data-composing] {
+	inset-block-end: var(--semantic-dimension-space-gap-small);
+	inset-inline-start: var(--semantic-dimension-space-gap-small);
+	inline-size: 16rem;
+	block-size: 2.5rem;
+	padding: var(--semantic-dimension-space-padding-x-small);
+	border: 1px solid var(--semantic-color-border-primary);
+	background: var(--semantic-color-background-canvas);
+	color: var(--semantic-color-text-primary);
+	opacity: 1;
+}
+
+.over {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: var(--semantic-dimension-space-gap-small);
+	padding: var(--semantic-dimension-space-padding-medium);
+	text-align: center;
+	text-wrap: balance;
+}
+
+.detail {
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+	overflow-wrap: anywhere;
+}
+
+.shade {
+	background: color-mix(in srgb, var(--semantic-color-background-canvas) 60%, transparent);
+}
+
+.ask {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-small);
+	inline-size: min(26rem, 100%);
+	max-block-size: 100%;
+	padding: 1rem;
+	overflow: auto;
+	border: 1px solid var(--semantic-color-border-secondary);
+	border-radius: var(--semantic-dimension-radius-medium);
+	background: var(--semantic-color-background-canvas);
+	text-align: start;
+	overflow-wrap: anywhere;
+	white-space: pre-wrap;
+}
+
+.answers {
+	display: flex;
+	justify-content: flex-end;
+	gap: var(--semantic-dimension-space-gap-small);
+}
+
+.choices {
+	position: absolute;
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	min-inline-size: 10rem;
+	max-inline-size: calc(100% - 1rem);
+	max-block-size: min(20rem, 70%);
+	padding: var(--semantic-dimension-space-padding-xx-small);
+	overflow: auto;
+	border: 1px solid var(--semantic-color-border-secondary);
+	border-radius: var(--semantic-dimension-radius-small);
+	background: var(--semantic-color-background-canvas);
+	box-shadow: 0 4px 16px rgb(0 0 0 / 0.2);
+}
+
+/* A press beside the choices closes them. */
+.away {
+	position: absolute;
+	inset: 0;
+	border: 0;
+	background: none;
+}
+
+.choice {
+	flex: none;
+	padding: var(--semantic-dimension-space-padding-x-small);
+	overflow: hidden;
+	border: 0;
+	border-radius: var(--semantic-dimension-radius-small);
+	background: none;
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-primary);
+	text-align: start;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.choice[aria-selected="true"],
+.choice:hover:not(:disabled),
+.choice:focus-visible {
+	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+}
+
+.choice:disabled {
+	color: var(--semantic-color-text-secondary);
+}
+
+.group {
+	padding: var(--semantic-dimension-space-padding-x-small);
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.pointer {
+	position: absolute;
+	inline-size: 28px;
+	block-size: 28px;
+	margin: -14px 0 0 -14px;
+	border: 3px solid var(--semantic-color-background-fill-selected);
+	border-radius: 50%;
+	animation: pressed 0.7s ease-out forwards;
+	pointer-events: none;
+}
+
+@keyframes pressed {
+	from {
+		transform: scale(0.4);
+		opacity: 1;
+	}
+	to {
+		transform: scale(1.5);
+		opacity: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.pointer {
+		animation-timing-function: step-end;
+	}
+}
+
+.line {
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--semantic-dimension-space-gap-small);
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.keys {
+	display: flex;
+	flex: none;
+	gap: var(--semantic-dimension-space-gap-x-small);
+	overflow-x: auto;
+}
+
+.keys > * {
+	flex: 1;
+}
+
+@media (width < 48rem) {
+	.choice {
+		min-block-size: 44px;
+	}
+}
+
+.controls {
+	display: flex;
+	flex: none;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: var(--semantic-dimension-space-gap-x-small);
+}
+.controls select {
+	font: var(--semantic-typography-ui-secondary);
+	color: var(--semantic-color-text-primary);
+	background: var(--semantic-color-background-surface);
+	border: 1px solid var(--semantic-color-border-secondary);
+	border-radius: var(--semantic-dimension-radius-small);
+	padding: var(--semantic-dimension-space-padding-x-small);
+	max-inline-size: 100%;
+}
+.controls [aria-pressed="true"] {
+	box-shadow: inset 0 -2px var(--semantic-color-border-primary);
+}
+.pick {
+	position: absolute;
+	inset-block-start: 0;
+	cursor: crosshair;
+	background: transparent;
+	border: 0;
+	padding: 0;
+	outline: 2px dashed var(--semantic-color-border-primary);
+	outline-offset: -2px;
+}
+.pick:disabled {
+	cursor: wait;
+}
+.pick span {
+	position: absolute;
+	inset-block-end: 8px;
+	inset-inline-start: 50%;
+	transform: translateX(-50%);
+	background: var(--semantic-color-background-surface);
+	color: var(--semantic-color-text-primary);
+	border-radius: var(--semantic-dimension-radius-small);
+	font: var(--semantic-typography-ui-secondary);
+	padding: var(--semantic-dimension-space-padding-small);
+	white-space: nowrap;
+	pointer-events: none;
+}
+.review {
+	display: grid;
+	justify-items: center;
+	align-items: start;
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	overflow: auto;
+	padding: var(--semantic-dimension-space-padding-small);
+	background: var(--semantic-color-background-surface);
+}
+.developer {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-x-small);
+	flex: 0 1 32%;
+	min-block-size: 0;
+	overflow: auto;
+}
+.logs {
+	overflow: auto;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+	overflow-wrap: anywhere;
+}
+.logs pre {
+	white-space: pre-wrap;
+	margin: 0;
+}
+.logs strong {
+	color: var(--semantic-color-text-primary);
+}
+.logs > div {
+	border-block-end: 1px solid var(--semantic-color-border-secondary);
+	padding-block: var(--semantic-dimension-space-padding-x-small);
+}
